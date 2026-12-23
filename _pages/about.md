@@ -6,7 +6,7 @@ subtitle:  Ingénieure d'État en Économie appliquée, Statistique et Big data
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: kaoutar.jpg
   image_circular: false
   more_info: >
     <p>Kaoutar IHIZEM </p>
