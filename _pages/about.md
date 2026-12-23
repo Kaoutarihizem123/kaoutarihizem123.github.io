@@ -9,7 +9,6 @@ profile:
   image: profil.jpg
   image_circular: false
   more_info: >
-    <p>Kaoutar IHIZEM </p>
 
 selected_papers: false
 social: false
