@@ -9,7 +9,7 @@ profile:
   image: prof_pic.jpg
   image_circular: false
   more_info: >
-    <p>Maroc</p>
+    <p>Kaoutar IHIZEM </p>
 
 selected_papers: false
 social: false
