@@ -1,65 +1,80 @@
 ---
 layout: page
-title: projects
+title: projets
 permalink: /projects/
-description: A growing collection of your cool projects.
+description: Cliquez sur un titre pour voir les détails du projet.
 nav: true
 nav_order: 3
-display_categories: [work, fun]
-horizontal: false
+_styles: >
+  .projet { border-bottom: 1px solid var(--global-divider-color); }
+  .projet summary { cursor: pointer; padding: 1rem 0; font-size: 1.15rem; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .projet summary::-webkit-details-marker { display: none; }
+  .projet summary::after { content: "+"; color: var(--global-theme-color); font-size: 1.5rem; line-height: 1.2; }
+  .projet[open] summary::after { content: "–"; }
+  .projet summary:hover, .projet[open] summary { color: var(--global-theme-color); }
+  .projet .contenu { padding: 0 0 1.25rem 0; }
+  .projet .lieu { color: var(--global-text-color-light); }
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
+<h2>Recherche et stages</h2>
+<details class="projet">
+<summary>Ciblage des aides sociales au Maroc</summary>
+<div class="contenu">
+<p class="lieu">Projet de fin d'études · Université Mohammed VI Polytechnique (UM6P-FGSES) · février – juillet 2026</p>
+<p><strong>Question.</strong> Comment identifier les ménages pauvres quand on ne connaît pas directement leur niveau de vie ?</p>
+<p><strong>Données.</strong> Enquête ENCDM 2014 et recensement RGPH 2014.</p>
+<p><strong>Méthode.</strong> Je prédis le niveau de vie des ménages avec l'approche d'Elbers, Lanjouw et Lanjouw (2003), puis je corrige le biais de retransformation avec l'estimateur de Duan (1983). Je compare ensuite cette approche économétrique avec Random Forest et XGBoost.</p>
+<p><strong>Résultat.</strong> Aucune méthode n'est la meilleure sur tous les plans. L'approche économétrique corrigée limite mieux l'erreur d'inclusion, et XGBoost limite mieux l'erreur d'exclusion. Le choix dépend donc de l'erreur que la politique sociale veut éviter en priorité.</p>
+<p><strong>Outils.</strong> Python, R.</p>
 </div>
+</details>
+<details class="projet">
+<summary>Départs anticipés à la retraite, régime RCAR</summary>
+<div class="contenu">
+<p class="lieu">Stage · Caisse de Dépôt et de Gestion (CDG) · juillet – août 2025</p>
+<p><strong>Question.</strong> Pourquoi certains affiliés partent-ils avant l'âge légal, et peut-on prédire l'âge de départ ?</p>
+<p><strong>Données.</strong> Base administrative du régime : nettoyage, traitement des valeurs manquantes et aberrantes, visualisation.</p>
+<p><strong>Méthode.</strong> Une régression logistique identifie les déterminants du départ anticipé. Un modèle de survie AFT log-logistique prédit l'âge de départ. Je l'ai choisi parce que les données sont censurées et que l'hypothèse des risques proportionnels du modèle de Cox n'était pas vérifiée.</p>
+<p><strong>Résultats.</strong> Ils ne sont pas présentés ici, par respect de la confidentialité des données.</p>
+<p><strong>Outils.</strong> R, Python.</p>
+</div>
+</details>
+<details class="projet">
+<summary>AIRESS Veille : trouver les opportunités de recherche</summary>
+<div class="contenu">
+<p class="lieu">UM6P – AIRESS · février – juillet 2026</p>
+<p><strong>Problème.</strong> Les appels à projets, les bourses et les financements sont dispersés sur de nombreux sites.</p>
+<p><strong>Solution.</strong> Un outil qui collecte automatiquement ces opportunités (API, flux RSS, pages web), les classe par discipline et repère celles qui sont nouvelles ou modifiées.</p>
+<p><strong>Méthode.</strong> Le classement compare le sens des textes grâce à un modèle de langue multilingue. Les résultats sont enregistrés dans une base de données et affichés dans un tableau de bord.</p>
+<p><strong>Outils.</strong> Python, SQLite, Streamlit.</p>
+</div>
+</details>
+<h2 style="margin-top: 2.5rem;">Projets académiques</h2>
+<details class="projet">
+<summary>Dépendance spatiale entre les régions marocaines</summary>
+<div class="contenu">
+<p><strong>Question.</strong> Le PIB d'une région dépend-il aussi de la situation de ses voisines ?</p>
+<p><strong>Données.</strong> PIB, population et chômage des 12 régions du Maroc (Haut-Commissariat au Plan).</p>
+<p><strong>Méthode.</strong> Je pars d'un modèle linéaire simple et des tests de Moran, puis j'estime des modèles spatiaux (SAR, SEM, SARAR), en coupe transversale et en panel.</p>
+<p><strong>Résultat.</strong> Sur une seule période, la dépendance spatiale n'est pas significative. Elle le devient avec les données de panel. Avec seulement 12 régions, ce résultat reste à interpréter avec prudence.</p>
+<p><strong>Outil.</strong> R.</p>
+</div>
+</details>
+<details class="projet">
+<summary>Soutenabilité de la dette et machine learning</summary>
+<div class="contenu">
+<p><strong>Question.</strong> Le machine learning est-il vraiment utile pour l'analyse économique ? La soutenabilité de la dette sert de cas d'étude.</p>
+<p><strong>Données.</strong> Indicateurs macroéconomiques et classements de soutenabilité de la dette du FMI.</p>
+<p><strong>Méthode.</strong> La régression logistique sert de référence. Je la compare à Random Forest, XGBoost et LightGBM, sur la qualité des prédictions et sur la facilité d'interprétation.</p>
+<p><strong>Outil.</strong> Python.</p>
+</div>
+</details>
+<details class="projet">
+<summary>Hausse du prix du pétrole et économie marocaine</summary>
+<div class="contenu">
+<p><strong>Question.</strong> Comment une hausse du prix mondial de l'énergie se transmet-elle à l'économie marocaine ?</p>
+<p><strong>Données.</strong> Matrice de comptabilité sociale du Maroc, 2019.</p>
+<p><strong>Méthode.</strong> Un modèle d'équilibre général calculable, avec quatre branches : énergie, transport, industrie, agriculture et services. Je simule une hausse de 30 % du prix mondial de l'énergie.</p>
+<p><strong>Outil.</strong> GAMS.</p>
+</div>
+</details>
