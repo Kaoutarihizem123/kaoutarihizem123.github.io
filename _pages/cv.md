@@ -31,7 +31,7 @@ _Février – juillet 2026 · Rabat_
 - Outil : Python.
 
 ### Caisse de Dépôt et de Gestion (CDG)
-
+<img src="/assets/img/logo-cdg.png" alt="Logo CDG" style="height: 90px; width: auto;">
 **Modélisation économétrique des départs à la retraite, régime RCAR**<br>
 _Juillet – août 2025 · Rabat_
 
@@ -41,7 +41,7 @@ _Juillet – août 2025 · Rabat_
 - Outils : R, Python.
 
 ### Direction Régionale des Impôts (DRI)
-
+<img src="/assets/img/logo-impots.png" alt="Logo Direction Générale des Impôts" style="height: 90px; width: auto;">
 **Stage d'observation : pratiques de contrôle fiscal**<br>
 _Juillet 2024 · Marrakech_
 
