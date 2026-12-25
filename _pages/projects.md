@@ -54,9 +54,10 @@ _styles: >
 <summary>Analyse économétrique spatiale du PIB régional au Maroc</summary>
 <div class="contenu">
 <p><strong>Question.</strong> Dans quelle mesure le PIB d'une région marocaine dépend-il de ses régions voisines, et quel rôle jouent la population et le chômage ?</p>
-<p><strong>Données.</strong> PIB, population et chômage des 12 régions du Maroc, 2015-2023, soit 108 observations (Haut-Commissariat au Plan).</p>
-<p><strong>Méthode.</strong> Démarche ascendante en 8 étapes : modèle groupé, effets fixes, test de Moran, puis modèles spatiaux SAR, SEM et SARAR, avec effets régionaux et annuels.</p>
-<p><strong>Résultat.</strong> Les régions voisines se ressemblent, et la population est le principal facteur associé au PIB. Mais une fois l'évolution commune à toutes les régions prise en compte, l'effet du voisinage n'est plus significatif. Aucun rattrapage des régions les moins riches n'est observé.</p><p><strong>Outil.</strong> R.</p>
+<p><strong>Données.</strong> PIB, population et taux de chômage des 12 régions du Maroc, 2015-2023, soit 108 observations (Haut-Commissariat au Plan).</p>
+<p><strong>Méthode.</strong> Démarche ascendante en 8 étapes : modèle groupé, effets fixes, test de Moran, modèles spatiaux (SAR, SEM, SARAR), puis ajout d'effets annuels.</p>
+<p><strong>Résultat.</strong> Les régions voisines ont souvent des niveaux de PIB similaires. La population est le principal facteur associé au PIB, alors que le chômage n'a pas d'effet significatif. Une fois l'évolution commune à toutes les régions prise en compte, l'effet du voisinage n'est plus significatif. Aucun rattrapage clair des régions les moins riches par habitant n'est observé.</p>
+<p><strong>Outil.</strong> R.</p>
 <p><a href="/projects/analyse-spatiale/">Voir le projet en détail →</a></p>
 </div>
 </details>
