@@ -1,0 +1,633 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Évaluer la soutenabilité de la dette extérieure avec le machine learning | Kaoutar IHIZEM </title> <meta name="author" content="Kaoutar IHIZEM"> <meta name="description" content="Régression logistique, Random Forest, XGBoost et LightGBM comparés sur 40 pays (2008-2024) · Projet académique de groupe · INSEA · Python"> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://kaoutarihizem123.github.io/projects/soutenabilite-dette/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Kaoutar</span> IHIZEM </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">à propos </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projets <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Évaluer la soutenabilité de la dette extérieure avec le machine learning</h1> <p class="post-description">Régression logistique, Random Forest, XGBoost et LightGBM comparés sur 40 pays (2008-2024) · Projet académique de groupe · INSEA · Python</p> </header> <article> <p><strong>Dans quelle mesure les méthodes de machine learning peuvent-elles être appliquées efficacement à l’analyse économique ?</strong> Ce projet y répond à partir d’un cas concret : la soutenabilité de la dette.</p> <p><small>Projet de groupe (quatre étudiants), décembre 2025. Ma partie : l’équilibrage des données et la régression logistique polytomique. <a href="https://github.com/AmineElghaouti/Projet_ML_Finance" rel="external nofollow noopener" target="_blank">Code sur GitHub</a>.</small></p> <h2 id="introduction">Introduction</h2> <p>Le but de ce projet est d’étudier si les algorithmes de machine learning peuvent être appliqués de façon utile à des problèmes économiques. L’objectif n’est pas de trouver un modèle de prédiction « parfait », mais d’évaluer leur pertinence, leur performance et leur utilité dans un cadre économique.</p> <p>La soutenabilité de la dette sert d’étude de cas, avec les évaluations du FMI comme référence. Cette application est un exemple qui illustre la question de méthode, et non une fin en soi.</p> <p>Pour répondre à cette question, nous construisons une base de données qui réunit des indicateurs macroéconomiques largement utilisés dans la littérature et des classements de soutenabilité de la dette. Nous comparons ensuite une régression logistique à trois méthodes de machine learning : Random Forest, XGBoost et LightGBM.</p> <h2 id="contexte">Contexte</h2> <p>La soutenabilité de la dette est une question centrale pour la stabilité macroéconomique et la politique budgétaire. Les approches traditionnelles, comme le cadre de viabilité de la dette du FMI ou le seuil de dette rapportée au PIB de Reinhart et Rogoff (2010) [1], reposent souvent sur des ratios fixes et des hypothèses linéaires. Elles peuvent mal saisir les interactions entre variables budgétaires, monétaires et extérieures, surtout en période de tension financière.</p> <p>Pour les pays à faible revenu, le FMI et la Banque mondiale classent le risque de surendettement en quatre catégories : faible, modéré, élevé et en détresse [2]. C’est ce classement que nous cherchons à retrouver.</p> <h2 id="problématique">Problématique</h2> <blockquote> <p><strong>Le machine learning fait-il mieux qu’une régression logistique pour reconnaître les pays dont la dette est à risque, et quelles variables comptent le plus ?</strong></p> </blockquote> <h2 id="données">Données</h2> <p>Les données couvrent 40 pays de 2008 à 2024, soit 680 observations (40 pays × 17 années). Le classement du risque est disponible pour 672 d’entre elles.</p> <p>Les sept variables explicatives viennent de la Banque mondiale [3] :</p> <table> <thead> <tr> <th>Variable</th> <th>Nom dans le code</th> <th>Unité</th> </tr> </thead> <tbody> <tr> <td>Dette extérieure</td> <td><code class="language-plaintext highlighter-rouge">External_Debt_GDP</code></td> <td>% du RNB</td> </tr> <tr> <td>Service de la dette</td> <td><code class="language-plaintext highlighter-rouge">Debt_Service_Exports</code></td> <td>% des exportations</td> </tr> <tr> <td>Croissance du PIB réel</td> <td><code class="language-plaintext highlighter-rouge">GDP_Growth</code></td> <td>% par an</td> </tr> <tr> <td>Solde courant</td> <td><code class="language-plaintext highlighter-rouge">Current_Account</code></td> <td>% du PIB</td> </tr> <tr> <td>Taux de change</td> <td><code class="language-plaintext highlighter-rouge">Exchange_Rate</code></td> <td>monnaie locale par dollar</td> </tr> <tr> <td>Transparence et lutte contre la corruption</td> <td><code class="language-plaintext highlighter-rouge">Corruption_Governance</code></td> <td>note de 1 (faible) à 6 (élevée)</td> </tr> <tr> <td>Aide publique au développement reçue</td> <td><code class="language-plaintext highlighter-rouge">Net_ODA_received</code></td> <td>% du RNB</td> </tr> </tbody> </table> <p>La variable à prédire est le classement du risque. Les classes sont déséquilibrées :</p> <table> <thead> <tr> <th>Classe</th> <th>Observations</th> <th>Part</th> </tr> </thead> <tbody> <tr> <td>Risque faible (LOW)</td> <td>140</td> <td>20,8 %</td> </tr> <tr> <td>Risque modéré (MODERATE)</td> <td>261</td> <td>38,8 %</td> </tr> <tr> <td>Risque élevé (HIGH)</td> <td>202</td> <td>30,1 %</td> </tr> <tr> <td>En détresse (DISTRESS)</td> <td>69</td> <td>10,3 %</td> </tr> </tbody> </table> <h2 id="démarche">Démarche</h2> <h3 id="étape-1-traiter-les-valeurs-manquantes">Étape 1. Traiter les valeurs manquantes</h3> <p><em>Pourquoi ?</em> Il manque 280 valeurs, dont 154 pour la seule année 2024. Nous avons préparé deux options.</p> <ul> <li> <em>Option 1 :</em> supprimer les lignes incomplètes. Il reste 545 observations sur 672.</li> <li> <em>Option 2 :</em> interpoler dans le temps pour chaque pays, puis compléter par la médiane du pays et, en dernier recours, par la médiane de l’échantillon. Les 672 observations sont gardées.</li> <li> <em>Décision :</em> l’option 2 est retenue pour estimer les modèles.</li> </ul> <h3 id="étape-2-séparer-le-passé-et-le-futur">Étape 2. Séparer le passé et le futur</h3> <p><em>Pourquoi ?</em> Un modèle utile doit prédire des années qu’il n’a pas vues.</p> <ul> <li> <em>Apprentissage :</em> 2008 à 2021, soit 552 observations.</li> <li> <em>Test :</em> 2022 à 2024, soit 120 observations.</li> <li>Les variables sont standardisées avec la moyenne et l’écart-type de l’apprentissage.</li> </ul> <h3 id="étape-3-équilibrer-les-classes">Étape 3. Équilibrer les classes</h3> <p><em>Pourquoi ?</em> Avec seulement 50 cas en détresse dans l’apprentissage, un modèle peut les ignorer. Nous utilisons SMOTEENN [4], qui crée des observations artificielles, puis retire celles qui sont mal entourées. Le test n’est pas modifié.</p> <ul> <li> <em>Résultat :</em> l’apprentissage passe de 552 à 537 observations. La classe DISTRESS passe de 50 à 198, la classe MODERATE de 217 à 66.</li> </ul> <details style="margin-bottom: 1rem;"> <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary> <pre style="font-size: 0.8rem; padding: 0.75rem; overflow-x: auto;">
+Distribution originale Train : Counter({3: 217, 1: 157, 2: 128, 0: 50})
+Cible pour les minoritaires : 108
+Nouvelle distribution Train : Counter({0: 198, 2: 145, 1: 128, 3: 66})
+
+Poids résiduels (à passer au modèle) :
+Classe DISTRESS : 0.68
+Classe HIGH : 1.05
+Classe LOW : 0.93
+Classe MODERATE : 2.03
+
+(0 = DISTRESS, 1 = HIGH, 2 = LOW, 3 = MODERATE)
+</pre> </details> <h3 id="étape-4-régression-logistique-polytomique-quatre-classes">Étape 4. Régression logistique polytomique (quatre classes)</h3> \[P(y_{it} = k) = \frac{\exp(\alpha_k + x_{it}^{\top}\beta_k)}{\sum_{j=1}^{4} \exp(\alpha_j + x_{it}^{\top}\beta_j)}\] <p><em>Pourquoi ?</em> C’est le point de départ : un modèle simple, qui garde les quatre niveaux de risque du FMI.</p> <ul> <li> <em>Résultat :</em> 45 % de bonnes réponses sur le test, avec un rappel moyen de 0,48. Seuls 7 cas en détresse sur 19 sont reconnus.</li> <li> <em>Décision :</em> les modèles suivants regroupent les classes en deux groupes : « à risque » (HIGH et DISTRESS) et « soutenable » (LOW et MODERATE).</li> </ul> <p><img src="/assets/img/dette_polytomique_confusion.png" alt="Matrice de confusion de la régression logistique polytomique sur le test" style="max-width: 560px; width: 100%; border-radius: 6px; margin: 0.5rem 0;"></p> <p><small>Matrice de confusion de la régression polytomique, test 2022-2024.</small></p> <details style="margin-bottom: 1rem;"> <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary> <pre style="font-size: 0.8rem; padding: 0.75rem; overflow-x: auto;">
+Meilleurs hyperparamètres : C = 0.103, penalty = l1, class_weight = balanced
+Accuracy:          0.4500
+Precision (macro): 0.5074
+Recall (macro):    0.4785
+F1-score (macro):  0.4267
+
+Classe      Precision  Recall  F1-score  AUC
+DISTRESS    0.3500     0.3684  0.3590    0.6003
+HIGH        0.8824     0.3333  0.4839    0.6530
+LOW         0.1818     0.6667  0.2857    0.7230
+MODERATE    0.6154     0.5455  0.5783    0.6531
+</pre> <img src="/assets/img/dette_polytomique_roc.png" alt="Courbes ROC par classe" style="max-width: 560px; width: 100%; border-radius: 6px; margin: 0.5rem 0;"> <img src="/assets/img/dette_polytomique_coefficients.png" alt="Coefficients de la régression polytomique par classe" style="max-width: 100%; border-radius: 6px; margin: 0.5rem 0;"> </details> <h3 id="étape-5-régression-logistique-binomiale-deux-classes">Étape 5. Régression logistique binomiale (deux classes)</h3> \[P(y_{it} = 1) = \frac{1}{1 + \exp\left(-(\alpha + x_{it}^{\top}\beta)\right)}\] <p><em>Pourquoi ?</em> C’est la référence pour juger les modèles de machine learning. Ne pas voir un pays à risque est considéré comme dix fois plus grave qu’une fausse alerte :</p> \[\text{Coût} = 10 \times FN + 1 \times FP\] <p>où <em>FN</em> est le nombre de pays à risque non détectés et <em>FP</em> le nombre de fausses alertes.</p> <ul> <li> <em>Résultat :</em> le coût est le plus bas au seuil de 0,25. Le modèle détecte alors les 64 cas à risque, mais il donne aussi 52 fausses alertes sur 56 cas soutenables.</li> <li> <em>Décision :</em> ce modèle ne sépare presque pas les deux groupes à ce seuil. Il sert de point de comparaison.</li> </ul> <details style="margin-bottom: 1rem;"> <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary> <pre style="font-size: 0.8rem; padding: 0.75rem; overflow-x: auto;">
+              precision    recall  f1-score   support
+  SOUTENABLE     1.0000    0.0714    0.1333        56
+    À RISQUE     0.5517    1.0000    0.7111        64
+    accuracy                         0.5667       120
+
+              Feature  Coefficient
+    External_Debt_GDP     2.795260
+        Exchange_Rate     1.506111
+           GDP_Growth    -1.202662
+     Net_ODA_received     0.828531
+      Current_Account     0.664777
+Corruption_Governance    -0.548142
+ Debt_Service_Exports     0.052550
+</pre> <img src="/assets/img/dette_binomiale.png" alt="Résultats de la régression logistique binomiale" style="max-width: 100%; border-radius: 6px; margin: 0.5rem 0;"> </details> <h3 id="étape-6-lightgbm">Étape 6. LightGBM</h3> <p><em>Pourquoi ?</em> LightGBM [5] construit des arbres de décision les uns après les autres, chacun corrigeant les erreurs des précédents. Il peut saisir des relations non linéaires.</p> <ul> <li> <em>Résultat :</em> 44 cas à risque détectés sur 64, avec 16 fausses alertes. Le score F1 passe de 0,94 sur l’apprentissage à 0,71 sur le test.</li> <li> <em>Décision :</em> le modèle apprend trop les données d’apprentissage (surapprentissage).</li> </ul> <details style="margin-bottom: 1rem;"> <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary> <pre style="font-size: 0.8rem; padding: 0.75rem; overflow-x: auto;">
+              precision    recall  f1-score   support
+  SOUTENABLE      0.667     0.714     0.690        56
+    À RISQUE      0.733     0.688     0.710        64
+    accuracy                          0.700       120
+
+F1 Train: 0.9395
+F1 Test:  0.7097
+
+              feature  importance
+Corruption_Governance         145
+    External_Debt_GDP         121
+ Debt_Service_Exports         114
+     Net_ODA_received          99
+        Exchange_Rate          87
+           GDP_Growth          65
+      Current_Account          45
+</pre> <img src="/assets/img/dette_lightgbm_seuil.png" alt="Scores de LightGBM selon le seuil de décision" style="max-width: 620px; width: 100%; border-radius: 6px; margin: 0.5rem 0;"> </details> <h3 id="étape-7-random-forest-et-xgboost">Étape 7. Random Forest et XGBoost</h3> <p><em>Pourquoi ?</em> Random Forest [6] fait voter un grand nombre d’arbres indépendants. XGBoost [7] construit les arbres l’un après l’autre, comme LightGBM. Leurs réglages sont choisis par recherche bayésienne.</p> <ul> <li> <em>Résultat :</em> Random Forest détecte 55 cas à risque sur 64, avec 16 fausses alertes. XGBoost en détecte 46, avec 15 fausses alertes.</li> <li> <em>Décision :</em> Random Forest est retenu, avec le meilleur F1 sur le test (0,815).</li> </ul> <p><img src="/assets/img/dette_random_forest_xgboost.png" alt="Comparaison de Random Forest et XGBoost sur le test" style="max-width: 100%; border-radius: 6px; margin: 0.5rem 0;"></p> <p><small>Random Forest et XGBoost sur le test 2022-2024.</small></p> <details style="margin-bottom: 1rem;"> <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary> <pre style="font-size: 0.8rem; padding: 0.75rem; overflow-x: auto;">
+       Modèle  CV_Score  Test_F1  Test_AUC  Test_Recall  Test_Precision  CV_Test_Gap
+Random Forest  0.964941 0.814815  0.816685     0.859375        0.774648     0.150126
+      XGBoost  0.967770 0.736000  0.791574     0.718750        0.754098     0.231770
+
+Random Forest : importance des variables
+    External_Debt_GDP    0.219748
+Corruption_Governance    0.196979
+        Exchange_Rate    0.157292
+ Debt_Service_Exports    0.135442
+     Net_ODA_received    0.118809
+           GDP_Growth    0.088195
+      Current_Account    0.083535
+</pre> </details> <h2 id="résultats">Résultats</h2> <p><strong>1. Random Forest donne les meilleurs résultats.</strong> Tous les modèles à deux classes sont évalués sur les mêmes 120 observations (2022-2024) :</p> <table> <thead> <tr> <th>Modèle</th> <th>Exactitude</th> <th>Précision</th> <th>Rappel</th> <th>F1</th> <th>AUC</th> </tr> </thead> <tbody> <tr> <td><em>Toujours dire « à risque »</em></td> <td>0,533</td> <td>0,533</td> <td>1,000</td> <td>0,696</td> <td>0,500</td> </tr> <tr> <td>Régression logistique (seuil 0,25)</td> <td>0,567</td> <td>0,552</td> <td>1,000</td> <td>0,711</td> <td>0,660</td> </tr> <tr> <td>LightGBM</td> <td>0,700</td> <td>0,733</td> <td>0,688</td> <td>0,710</td> <td>non calculée</td> </tr> <tr> <td>XGBoost</td> <td>0,725</td> <td>0,754</td> <td>0,719</td> <td>0,736</td> <td>0,792</td> </tr> <tr> <td><strong>Random Forest</strong></td> <td><strong>0,792</strong></td> <td><strong>0,775</strong></td> <td><strong>0,859</strong></td> <td><strong>0,815</strong></td> <td><strong>0,817</strong></td> </tr> </tbody> </table> <p>La première ligne n’est pas un modèle. Elle donne le score d’une règle qui classerait tous les pays « à risque ».</p> <p><strong>2. La régression logistique fait à peine mieux que cette règle.</strong> Son F1 est de 0,711, contre 0,696. Son AUC, qui ne dépend pas du seuil choisi, est de 0,660, contre 0,817 pour Random Forest.</p> <p><strong>3. La dette extérieure et la gouvernance comptent le plus.</strong> La dette extérieure est la première variable de la régression binomiale et de Random Forest, et la deuxième de LightGBM. La note de transparence et de lutte contre la corruption est la première variable de LightGBM et la deuxième de Random Forest.</p> <p><strong>4. Les cas de détresse restent difficiles à reconnaître.</strong> Dans le modèle à quatre classes, 12 cas sur 19 sont manqués : 6 sont classés en risque faible et 6 en risque modéré.</p> <p><strong>5. Les scores baissent sur les années récentes.</strong> En validation croisée, Random Forest et XGBoost dépassent 0,96. Sur le test, ils tombent à 0,815 et 0,736.</p> <h2 id="ce-que-disent-les-résultats">Ce que disent les résultats</h2> <p><strong>Le machine learning est utile ici, mais il ne règle pas tout.</strong> Random Forest sépare mieux les pays que la régression logistique. Il manque pourtant 9 cas à risque sur 64. Il peut donc aider à repérer des pays à examiner, sans remplacer l’analyse d’un économiste.</p> <p><strong>Le choix du modèle dépend de l’erreur que l’on accepte.</strong> La régression logistique ne manque aucun pays à risque, mais elle alerte presque toujours. Random Forest en manque quelques-uns, avec beaucoup moins de fausses alertes.</p> <p><strong>Un bon score en validation ne suffit pas.</strong> Un score de 0,96 peut donner trop confiance. Le test sur des années futures montre une performance plus basse et plus réaliste.</p> <p><strong>Le niveau de la dette n’explique pas tout.</strong> La qualité des institutions compte aussi dans les modèles. Ce sont des associations, et non des liens de cause à effet.</p> <h2 id="limites-et-perspectives">Limites et perspectives</h2> <h3 id="limites">Limites</h3> <ul> <li> <strong>Un petit test.</strong> Il contient 120 observations, soit 40 pays sur trois ans. Random Forest donne 8 bonnes réponses de plus que XGBoost : l’écart est à lire avec prudence.</li> <li> <strong>Une validation croisée trop optimiste.</strong> Elle est faite après l’équilibrage et sans tenir compte du temps. Des observations très proches peuvent se trouver des deux côtés.</li> <li> <strong>Des seuils choisis sur le test.</strong> Le seuil de 0,25 de la régression logistique est choisi sur les données de test. Son score est donc un peu trop favorable.</li> <li> <strong>Des données récentes incomplètes.</strong> Plus de la moitié des valeurs manquantes concernent 2024, une année du test. L’imputation utilise aussi toute la période.</li> <li> <strong>Un équilibrage plus fort que prévu.</strong> L’objectif était d’amener la classe DISTRESS à 108 observations. Avec les réglages utilisés, elle en compte 198.</li> <li> <strong>Un taux de change peu comparable.</strong> Son niveau dépend de la monnaie de chaque pays, et pas seulement de sa situation économique.</li> <li> <strong>Une part de circularité.</strong> Le FMI utilise déjà des ratios de dette extérieure et la qualité des institutions pour établir son classement [8]. Le modèle retrouve donc en partie la règle du FMI.</li> </ul> <h3 id="perspectives">Perspectives</h3> <ul> <li> <strong>Une validation croisée temporelle</strong>, prévue au début du projet.</li> <li> <strong>Une analyse SHAP</strong>, pour expliquer les prédictions pays par pays.</li> <li> <strong>Des tests de robustesse</strong> par groupe de revenu et par région.</li> <li> <strong>Une comparaison avec une règle simple</strong> : reprendre le classement de l’année précédente.</li> </ul> <h2 id="conclusion">Conclusion</h2> <p>Ce travail cherchait à savoir dans quelle mesure les méthodes de machine learning peuvent être appliquées efficacement à l’analyse économique, à partir du cas de la soutenabilité de la dette.</p> <p>Sur 40 pays, Random Forest distingue mieux les pays à risque que la régression logistique (AUC de 0,817 contre 0,660). La dette extérieure et la gouvernance sont les variables qui comptent le plus. Mais les scores baissent nettement sur les années récentes, et les cas de détresse restent difficiles à reconnaître.</p> <p>Le machine learning est donc un outil utile pour l’analyse économique, à condition de le tester sur des années futures et de vérifier ce qu’il apprend.</p> <h2 id="outils">Outils</h2> <p>Python : <code class="language-plaintext highlighter-rouge">wbdata</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code>, <code class="language-plaintext highlighter-rouge">imbalanced-learn</code>, <code class="language-plaintext highlighter-rouge">scikit-optimize</code>, <code class="language-plaintext highlighter-rouge">xgboost</code>, <code class="language-plaintext highlighter-rouge">lightgbm</code>, <code class="language-plaintext highlighter-rouge">matplotlib</code>, <code class="language-plaintext highlighter-rouge">seaborn</code>.</p> <h2 id="références">Références</h2> <ol> <li>Reinhart, C. M. et Rogoff, K. S. (2010). Growth in a Time of Debt. <em>American Economic Review</em>, 100(2), 573-578. <a href="https://doi.org/10.1257/aer.100.2.573" rel="external nofollow noopener" target="_blank">doi:10.1257/aer.100.2.573</a>.</li> <li>FMI. <a href="https://www.imf.org/external/pubs/ft/dsa/lic.htm" rel="external nofollow noopener" target="_blank">The Debt Sustainability Framework for Low-Income Countries</a>.</li> <li>Banque mondiale. World Development Indicators. Exemple : <a href="https://data.worldbank.org/indicator/DT.DOD.DECT.GN.ZS" rel="external nofollow noopener" target="_blank">External debt stocks (% of GNI)</a>.</li> <li>Batista, G., Prati, R. et Monard, M. (2004). A Study of the Behavior of Several Methods for Balancing Machine Learning Training Data. <em>ACM SIGKDD Explorations</em>, 6(1), 20-29. <a href="https://doi.org/10.1145/1007730.1007735" rel="external nofollow noopener" target="_blank">doi:10.1145/1007730.1007735</a>.</li> <li>Ke, G. et al. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. <em>Advances in Neural Information Processing Systems</em>, 30.</li> <li>Breiman, L. (2001). Random Forests. <em>Machine Learning</em>, 45, 5-32. <a href="https://doi.org/10.1023/A:1010933404324" rel="external nofollow noopener" target="_blank">doi:10.1023/A:1010933404324</a>.</li> <li>Chen, T. et Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. <em>Proceedings of KDD 2016</em>, 785-794. <a href="https://doi.org/10.1145/2939672.2939785" rel="external nofollow noopener" target="_blank">doi:10.1145/2939672.2939785</a>.</li> <li>FMI et Banque mondiale (2026). <a href="https://www.imf.org/-/media/files/about/partners/cso/2026-lic-dsf-review-presentation-for-public-consultation.pdf" rel="external nofollow noopener" target="_blank">Review of Bank-Fund Debt Sustainability Framework for Low Income Countries</a>. Présentation pour consultation publique.</li> </ol> <p><a href="/projects/">← Tous les projets</a></p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Kaoutar IHIZEM. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-à-propos",
+    title: "à propos",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-projets",
+          title: "projets",
+          description: "Cliquez sur un titre pour voir les détails du projet.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Ingénieure économiste statisticienne et big data",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-a-post-with-marimo-snippets",
+        
+          title: "a post with marimo snippets",
+        
+        description: "running Python in the browser with marimo",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/marimo/";
+          
+        },
+      },{id: "post-a-post-with-plotly-js",
+        
+          title: "a post with plotly.js",
+        
+        description: "this is what included plotly.js code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/plotly/";
+          
+        },
+      },{id: "post-a-post-with-image-galleries",
+        
+          title: "a post with image galleries",
+        
+        description: "this is what included image galleries could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/photo-gallery/";
+          
+        },
+      },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
+        
+          title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "We’re sharing updates across our Gemini family of models and a glimpse of Project Astra, our vision for the future of AI assistants.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/", "_blank");
+          
+        },
+      },{id: "post-a-post-with-tabs",
+        
+          title: "a post with tabs",
+        
+        description: "this is what included tabs in a post could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/tabs/";
+          
+        },
+      },{id: "post-a-post-with-typograms",
+        
+          title: "a post with typograms",
+        
+        description: "this is what included typograms code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/typograms/";
+          
+        },
+      },{id: "post-a-post-that-can-be-cited",
+        
+          title: "a post that can be cited",
+        
+        description: "this is what a post that can be cited looks like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/post-citation/";
+          
+        },
+      },{id: "post-a-post-with-pseudo-code",
+        
+          title: "a post with pseudo code",
+        
+        description: "this is what included pseudo code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/pseudocode/";
+          
+        },
+      },{id: "post-a-post-with-code-diff",
+        
+          title: "a post with code diff",
+        
+        description: "this is how you can display code diffs",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/code-diff/";
+          
+        },
+      },{id: "post-a-post-with-advanced-image-components",
+        
+          title: "a post with advanced image components",
+        
+        description: "this is what advanced image components could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/advanced-images/";
+          
+        },
+      },{id: "post-a-post-with-vega-lite",
+        
+          title: "a post with vega lite",
+        
+        description: "this is what included vega lite code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/vega-lite/";
+          
+        },
+      },{id: "post-a-post-with-geojson",
+        
+          title: "a post with geojson",
+        
+        description: "this is what included geojson code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/geojson-map/";
+          
+        },
+      },{id: "post-a-post-with-echarts",
+        
+          title: "a post with echarts",
+        
+        description: "this is what included echarts code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/echarts/";
+          
+        },
+      },{id: "post-a-post-with-chart-js",
+        
+          title: "a post with chart.js",
+        
+        description: "this is what included chart.js code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/chartjs/";
+          
+        },
+      },{id: "post-a-post-with-tikzjax",
+        
+          title: "a post with TikZJax",
+        
+        description: "this is what included TikZ code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/tikzjax/";
+          
+        },
+      },{id: "post-a-post-with-bibliography",
+        
+          title: "a post with bibliography",
+        
+        description: "an example of a blog post with bibliography",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/post-bibliography/";
+          
+        },
+      },{id: "post-a-post-with-jupyter-notebook",
+        
+          title: "a post with jupyter notebook",
+        
+        description: "an example of a blog post with jupyter notebook",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/jupyter-notebook/";
+          
+        },
+      },{id: "post-a-post-with-custom-blockquotes",
+        
+          title: "a post with custom blockquotes",
+        
+        description: "an example of a blog post with custom blockquotes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/custom-blockquotes/";
+          
+        },
+      },{id: "post-a-post-with-table-of-contents-on-a-sidebar",
+        
+          title: "a post with table of contents on a sidebar",
+        
+        description: "an example of a blog post with table of contents on a sidebar",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/sidebar-table-of-contents/";
+          
+        },
+      },{id: "post-a-post-with-audios",
+        
+          title: "a post with audios",
+        
+        description: "this is what included audios could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/audios/";
+          
+        },
+      },{id: "post-a-post-with-videos",
+        
+          title: "a post with videos",
+        
+        description: "this is what included videos could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/videos/";
+          
+        },
+      },{id: "post-displaying-beautiful-interactive-tables",
+        
+          title: "displaying beautiful interactive tables",
+        
+        description: "an example of how to use interactive tables in al-folio",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/tables/";
+          
+        },
+      },{id: "post-a-post-with-table-of-contents",
+        
+          title: "a post with table of contents",
+        
+        description: "an example of a blog post with table of contents",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/table-of-contents/";
+          
+        },
+      },{id: "post-a-post-with-giscus-comments",
+        
+          title: "a post with giscus comments",
+        
+        description: "an example of a blog post with giscus comments",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2022/giscus-comments/";
+          
+        },
+      },{id: "post-یک-نوشتهٔ-راست-چین",
+        
+          title: "یک نوشتهٔ راست‌چین",
+        
+        description: "نمونه‌ای از پشتیبانی زبان‌های راست‌چین",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2022/rtl/";
+          
+        },
+      },{id: "post-displaying-external-posts-on-your-al-folio-blog",
+        
+          title: 'Displaying External Posts on Your al-folio Blog <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
+          
+        },
+      },{id: "post-a-post-with-redirect",
+        
+          title: "a post with redirect",
+        
+        description: "you can also redirect to assets like pdf",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/assets/pdf/example_pdf.pdf";
+          
+        },
+      },{id: "post-a-post-with-diagrams",
+        
+          title: "a post with diagrams",
+        
+        description: "an example of a blog post with diagrams",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2021/diagrams/";
+          
+        },
+      },{id: "post-a-distill-style-blog-post",
+        
+          title: "a distill-style blog post",
+        
+        description: "an example of a distill-style blog post and main elements",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2021/distill/";
+          
+        },
+      },{id: "post-a-post-with-twitter",
+        
+          title: "a post with twitter",
+        
+        description: "an example of a blog post with twitter",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2020/twitter/";
+          
+        },
+      },{id: "post-a-post-with-disqus-comments",
+        
+          title: "a post with disqus comments",
+        
+        description: "an example of a blog post with disqus comments",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/disqus-comments/";
+          
+        },
+      },{id: "post-a-post-with-math",
+        
+          title: "a post with math",
+        
+        description: "an example of a blog post with some math",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/math/";
+          
+        },
+      },{id: "post-a-post-with-code",
+        
+          title: "a post with code",
+        
+        description: "an example of a blog post with some code",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/code/";
+          
+        },
+      },{id: "post-a-post-with-images",
+        
+          title: "a post with images",
+        
+        description: "this is what included images could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/images/";
+          
+        },
+      },{id: "post-a-post-with-formatting-and-links",
+        
+          title: "a post with formatting and links",
+        
+        description: "march & april, looking forward to summer",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/formatting-and-links/";
+          
+        },
+      },{id: "books-the-godfather",
+          title: 'The Godfather',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the_godfather/";
+            },},{id: "news-a-simple-inline-announcement",
+          title: 'A simple inline announcement.',
+          description: "",
+          section: "News",},{id: "news-a-long-announcement-with-details",
+          title: 'A long announcement with details',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_2/";
+            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "projects-project-1",
+          title: 'project 1',
+          description: "with background image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_project/";
+            },},{id: "projects-project-2",
+          title: 'project 2',
+          description: "a project with a background image and giscus comments",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_project/";
+            },},{id: "projects-project-3-with-very-long-name",
+          title: 'project 3 with very long name',
+          description: "a project that redirects to another website",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_project/";
+            },},{id: "projects-project-4",
+          title: 'project 4',
+          description: "another without an image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_project/";
+            },},{id: "projects-project-5",
+          title: 'project 5',
+          description: "a project with a background image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_project/";
+            },},{id: "projects-project-6",
+          title: 'project 6',
+          description: "a project with no image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_project/";
+            },},{id: "projects-project-7",
+          title: 'project 7',
+          description: "with background image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_project/";
+            },},{id: "projects-project-8",
+          title: 'project 8',
+          description: "an other project with a background image and giscus comments",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_project/";
+            },},{id: "projects-project-9",
+          title: 'project 9',
+          description: "another project with an image 🎉",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_project/";
+            },},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/example_pdf.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%79%6F%75@%65%78%61%6D%70%6C%65.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-inspire',
+        title: 'Inspire HEP',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://inspirehep.net/authors/1010907", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=qc6CJjYAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-custom_social',
+        title: 'Custom_social',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.alberteinstein.com/", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
