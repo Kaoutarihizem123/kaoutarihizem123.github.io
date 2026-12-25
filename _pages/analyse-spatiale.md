@@ -1,51 +1,26 @@
 ---
 layout: page
-title: Analyse économétrique spatiale de panel : déterminants du PIB régional au Maroc
-description: "Population, chômage et PIB régional au Maroc : une analyse en économétrie spatiale sur données de panel (2014-2023)" · Projet académique · INSEA · économétrie spatiale de panel sous R
+title: Dépendance spatiale et PIB régional au Maroc
+description: Projet académique · INSEA · économétrie spatiale de panel sous R
 permalink: /projects/analyse-spatiale/
 nav: false
 ---
 
 **Le PIB d'une région dépend-il seulement de ses propres caractéristiques, ou aussi de la situation de ses voisines ?** Ce projet cherche à le mesurer pour les 12 régions du Maroc.
 
+## Pourquoi cette question
 
-## Contexte
-
-« Il n'y a de place, ni aujourd'hui, ni demain, pour un Maroc avançant à deux vitesses » : le discours du Trône du 29 juillet 2025 place les écarts entre territoires au centre du débat public [1]. Les chiffres montrent l'ampleur du sujet. En 2023, trois régions sur douze, Casablanca-Settat, Rabat-Salé-Kénitra et Tanger-Tétouan-Al Hoceïma, produisent 58,5 % du PIB national [2]. Le PIB par habitant va de 25 324 DH dans la région de Drâa-Tafilalet à 89 533 DH à Dakhla-Oued Ed-Dahab, et l'écart moyen entre régions s'est encore creusé, de 13 886 DH en 2022 à 15 064 DH en 2023 [2].
-
-Cette concentration ne concerne pas que la production. Entre 2014 et 2022, Casablanca-Settat a reçu 21 % des investissements étrangers en nouveaux projets, contre 1 % pour l'Oriental [3]. En 2024, le chômage atteint 20,9 % dans l'Oriental et 22,2 % dans les régions du Sud, contre 8,9 % à Marrakech-Safi [4].
-
-Réduire ces écarts est un objectif inscrit dans les textes. La Constitution de 2011 fonde l'organisation du Royaume sur une « régionalisation avancée » et crée un fonds de solidarité interrégionale [5]. Le Nouveau modèle de développement appelle à un « Maroc des Régions » prospère et dynamique [6]. En octobre 2025, le Conseil des ministres a inscrit une nouvelle génération de programmes de développement territorial intégré parmi les priorités du budget 2026 [7].
-
-La théorie économique aide à comprendre pourquoi ces écarts durent. Selon Krugman (1991), les entreprises s'installent là où se trouve déjà la demande, ce qui attire à son tour de nouvelles entreprises [8]. La première loi de la géographie de Tobler (1970) ajoute que les choses proches sont plus liées entre elles que les choses éloignées [9]. Le PIB d'une région pourrait donc dépendre aussi de celui de ses voisines.
-
-Les travaux sur le Maroc vont dans ce sens : les régions voisines ont tendance à se ressembler, que l'on mesure le PIB [10], le PIB par habitant [11, 12] ou le chômage [11]. En revanche, l'effet d'une région sur ses voisines reste discuté : son signe change d'un modèle à l'autre [11], et il n'est pas toujours significatif [10, 12]. Le rattrapage n'est pas acquis non plus : les régions les moins riches n'ont pas grandi plus vite que les autres entre 2014 et 2020 [11], et une étude de 2025 situe le Maroc dans une phase où les écarts augmentent avec la croissance [13].
-
-## Problématique
-
-C'est dans ce débat que s'inscrit ce projet. Une régression classique traite chaque région comme si elle était isolée, ce qui peut fausser les estimations lorsque les régions sont liées. L'économétrie spatiale intègre ces liens de voisinage. En comparant plusieurs modèles, dont le SAR, le SEM et le SARAR, sur les douze régions de 2015 à 2023, ce travail pose la question suivante :
-
-> **Dans quelle mesure le PIB d'une région marocaine dépend-il de ses régions voisines, et quel rôle jouent la population et le chômage dans les écarts entre régions ?**
+Les écarts de développement entre les régions marocaines sont importants : Casablanca-Settat produit à elle seule environ un tiers du PIB national. Les modèles économétriques classiques traitent chaque région comme isolée. Pourtant, une région peut profiter du dynamisme de ses voisines, par les échanges, l'emploi ou la diffusion des technologies. Si c'est le cas, un modèle qui ignore l'espace donne des résultats biaisés.
 
 ## Données
 
-Cette étude mobilise des données régionales annuelles produites par le Haut-Commissariat au Plan (HCP). Elles couvrent les douze régions du Maroc sur la période 2015-2023, soit un panel cylindré de 108 observations (12 régions × 9 années). Le Maroc comptait seize régions avant le découpage de 2015, qui en a fixé le nombre à douze ; la période 2015-2023 a donc été retenue afin d'éviter une rupture territoriale et de garantir la comparabilité des données.
+Un panel équilibré de 12 régions (découpage de 2015) sur 10 ans, de 2014 à 2023, soit 120 observations. Source : Haut-Commissariat au Plan.
 
-La variable dépendante est le produit intérieur brut (PIB) régional, base 2014, exprimé en millions de dirhams. Les variables explicatives sont la population régionale, en nombre d'habitants, et le taux de chômage, en pourcentage, issu de l'Enquête nationale sur l'emploi. Dans les modèles de panel, le PIB et la population sont exprimés en logarithme.
-
-
-Ce travail adapte au cas marocain une démarche d'économétrie spatiale existante, inspirée de [Tonge (2016)](https://rpubs.com/christiantonge/270405) et, pour les modèles de panel, des scripts R d'[M.Ilyes Boumahdi](https://sites.google.com/site/ilyesboumahdi).
-
-L'étude se limite volontairement à deux variables explicatives, disponibles chaque année auprès du HCP pour les douze régions sur la période 2015-2023. D'autres déterminants importants, comme l'investissement public, le capital humain, l'éducation ou l'infrastructure, ne sont pas pris en compte, ce qui peut biaiser les coefficients estimés. Les effets fixes régionaux captent les caractéristiques stables de chaque région, mais les coefficients estimés doivent être interprétés comme des associations et non comme des effets causaux.
-
-Une analyse en coupe transversale est également menée pour l'année 2022. Les limites géographiques des régions proviennent d'un fichier cartographique (shapefile), à partir duquel sont construites deux matrices de pondération spatiale.
-
-Pour le panel, chaque région est reliée à ses trois plus proches voisines (k = 3). Ce choix attribue à chaque région le même nombre de voisines, sans relier des régions trop éloignées. Il est cohérent avec les travaux d'[Ouhakki, El Kadib et Rais (2022)](https://hal.science/hal-03911488v1), qui ont comparé quatre matrices sur les douze régions du Maroc (Queen, un voisin, trois voisins et distance) et retenu celle à trois voisins, associée aux valeurs d'AIC les plus faibles, donc au meilleur ajustement.
-
-Pour la coupe transversale de 2022, deux régions sont considérées comme voisines lorsqu'elles partagent une frontière ou un point de contact (contiguïté de type Queen).
-<img src="/assets/img/spatial-donnees-r.png" alt="Aperçu des données et statistiques descriptives dans R" style="max-width: 100%; border-radius: 6px;">
-
-<small>Aperçu des données et statistiques descriptives sous R : 108 observations, 5 variables.</small>
+| Variable | Minimum | Médiane | Moyenne | Maximum |
+|---|---:|---:|---:|---:|
+| PIB (millions de DH) | 9 091 | 72 601 | 99 880 | 477 082 |
+| Population | 141 981 | 2 662 933 | 2 950 050 | 7 688 562 |
+| Taux de chômage (%) | 5,32 | 11,90 | 12,64 | 23,10 |
 
 ## Démarche
 
@@ -119,18 +94,5 @@ R : `spdep`, `spatialreg`, `plm`, `splm`.
 - Haut-Commissariat au Plan, [données régionales](https://www.hcp.ma/BDS-regionales_a2940.html).
 - Tonge, C. (2016), [*Spatial Econometrics in R*](https://rpubs.com/christiantonge/270405).
 - Boumahdi, I., script R de tests de spécification et de modèles spatiaux en panel.
-### Références du contexte
-1. Discours du Trône, 29 juillet 2025, texte intégral publié par [TelQuel](https://telquel.ma/instant-t/2025/07/29/fete-du-trone-le-roi-mohammed-vi-met-laccent-sur-lemploi-les-services-sociaux-et-le-developpement-regional_1944453/).
-2. HCP (2025). [Note d'information sur les comptes régionaux de l'année 2023](https://www.hcp.ma/attachment/2784507/), reprise par [Le360](https://fr.le360.ma/economie/comptes-regionaux-2023-le-maroc-en-croissance-mais-les-disparites-regionales-saccentuent_KQ7UVWZ4GNF5BF6UNZI4GSKGN4/) le 2 septembre 2025.
-3. OCDE (2024). [Examen de l'OCDE des politiques de l'investissement : Maroc 2024](https://www.oecd.org/fr/publications/examen-de-l-ocde-des-politiques-de-l-investissement-maroc-2024_e5752331-fr/full-report/component-9.html), chapitre sur le développement territorial.
-4. HCP. [Activité, emploi et chômage : résultats annuels 2024](https://www.hcp.ma/file/244731/), tableau 7.1. Chiffres repris par [Maroc Hebdo](https://www.maroc-hebdo.com/article/marche-du-travail-en-2024-casablanca-settat-en-tete-des-actifs-le-chomage-frappe-loriental-et-le-sud-hcp) le 3 février 2025.
-5. [Constitution du Royaume du Maroc](https://mjp.univ-perp.fr/constit/ma2011.htm) (2011), articles 1 et 142.
-6. Commission spéciale sur le modèle de développement (2021). [Le nouveau modèle de développement, résumé du rapport général](https://www.hcp.ma/file/243366), p. 22 et 28.
-7. Médias24 (19 octobre 2025). [Le Roi préside un Conseil des ministres : développement territorial, PLF 2026, santé, éducation et élections](https://medias24.com/2025/10/19/le-roi-preside-un-conseil-des-ministres-octobre-2025/).
-8. Krugman, P. (1991). Increasing Returns and Economic Geography. *Journal of Political Economy*, 99(3), 483-499. [Version NBER](https://www.nber.org/papers/w3275).
-9. Tobler, W. R. (1970). A Computer Movie Simulating Urban Growth in the Detroit Region. *Economic Geography*, 46, 234-240. [doi:10.2307/143141](https://doi.org/10.2307/143141).
-10. Ouhakki, G., El Kadib, A. et Rais, K. (2022). [Disparités régionales et dépenses publiques au Maroc : une approche par l'économétrie spatiale](https://hal.science/hal-03911488v1).
-11. Rouahi, M. et Abdenour, R. (2025). Regional Disparities in Morocco and Convergence Question. *Economic Alternatives*, 3, 745-772. [doi:10.37075/EA.2025.3.07](https://doi.org/10.37075/EA.2025.3.07).
-12. El Mchiouit, A., El Kamli, M. et Elotmani, B. (2025). [Inégalités sociales et croissance économique régionale au Maroc : modélisation spatiale sur données de panel, 2016-2021](https://ijref.org/index.php/public/article/download/147/118). *International Journal of Research in Economics and Finance*, 2(8), 1-14. doi:10.71420/ijref.v2i8.147.
-13. Arbouch, M. et Haddad, E. A. (26 septembre 2025). [Regional Inequality in a Growing Economy: The Case of Morocco](https://www.policycenter.ma/publications/regional-inequality-growing-economy-case-morocco). Policy Center for the New South, Policy Brief 45/25.
+
 [← Tous les projets](/projects/)
