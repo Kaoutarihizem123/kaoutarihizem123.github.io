@@ -8,6 +8,13 @@ nav: false
 
 **Le PIB d'une région dépend-il seulement de ses propres caractéristiques, ou aussi de la situation de ses voisines ?** Ce projet cherche à le mesurer pour les 12 régions du Maroc.
 
+## Introduction
+
+Les régions du Maroc ne se développent pas toutes au même niveau : quelques-unes concentrent une grande partie de la richesse, tandis que d'autres restent en retrait. Mais une région n'est jamais isolée. Elle échange avec ses voisines et peut profiter de leur dynamisme ou subir les mêmes difficultés.
+
+Ce projet étudie le PIB des douze régions du Maroc de 2015 à 2023, en fonction de leur population, de leur chômage et de leur voisinage. Il s'appuie sur l'économétrie spatiale, en partant d'un modèle simple, puis en testant à chaque étape s'il faut le compléter.
+
+La page présente d'abord le contexte et la problématique, puis les données et la démarche. Elle se termine par les résultats, leur interprétation, les limites et une conclusion.
 
 ## Contexte
 
@@ -283,13 +290,20 @@ Voir ces publications sur la régionalisation avancée et la déconcentration :
 1. Cour des comptes (29 novembre 2023). [Communiqué sur le rapport thématique consacré à la mise en œuvre de la régionalisation avancée](https://www.courdescomptes.ma/wp-content/uploads/2023/11/Communique-regionalisation-Fr.pdf).
 2. Message royal aux 2èmes Assises nationales de la régionalisation avancée, Tanger (20 décembre 2024). [Texte intégral](https://maroc.ma/fr/discours-messages-royaux/message-royaux/sm-le-roi-adresse-un-message-aux-participants-aux-2emes-assises-nationales-de-la-regionalisation).
 3. Jaïdi, L. (septembre 2025). [La cohésion socio-territoriale : quels impératifs pour la cohérence des politiques publiques ?](https://www.policycenter.ma/sites/default/files/2025-09/PP_32-25%20%28Larabi%20Jai%CC%88di%29.pdf) Policy Center for the New South, Policy Paper 32/25.
+
+## Conclusion
+
+Ce travail cherchait à savoir dans quelle mesure le PIB d'une région marocaine dépend de ses régions voisines, et quel rôle jouent la population et le chômage dans les écarts entre régions.
+
+Les résultats montrent une richesse regroupée dans l'espace : le PIB total est plus élevé au nord et au centre, et plus faible dans les trois régions du Sud. La population est le principal facteur associé au PIB régional, alors que le chômage n'a pas d'effet significatif. L'effet du voisinage paraît fort au départ, mais il n'est plus significatif une fois prise en compte l'évolution commune à toutes les régions. Il n'est donc pas démontré ici, sans être exclu.
+
+Entre 2015 et 2023, aucun rattrapage clair des régions les moins riches par habitant n'est observé. La croissance nationale ne semble donc pas suffire, à elle seule, à réduire les inégalités territoriales, et la proximité d'une région plus riche ne garantit pas le développement. Ces constats invitent à des politiques adaptées à chaque territoire, dans l'esprit de la régionalisation avancée.
+
 ## Outils
 
 R : `plm`, `spdep`, `spatialreg`, `sf`, `readxl`.
 
 ## Références
-
-### Sources citées dans le texte
 
 1. Discours du Trône (29 juillet 2025). Texte intégral publié par [TelQuel](https://telquel.ma/instant-t/2025/07/29/fete-du-trone-le-roi-mohammed-vi-met-laccent-sur-lemploi-les-services-sociaux-et-le-developpement-regional_1944453/).
 2. HCP (2025). [Note d'information sur les comptes régionaux de l'année 2023](https://www.hcp.ma/attachment/2784507/). Reprise par [Le360](https://fr.le360.ma/economie/comptes-regionaux-2023-le-maroc-en-croissance-mais-les-disparites-regionales-saccentuent_KQ7UVWZ4GNF5BF6UNZI4GSKGN4/) le 2 septembre 2025.
