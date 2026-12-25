@@ -50,6 +50,7 @@ Une analyse en coupe transversale est également menée pour l'année 2022. Les 
 Pour le panel, chaque région est reliée à ses trois plus proches voisines (k = 3). Ce choix attribue à chaque région le même nombre de voisines, sans relier des régions trop éloignées. Il est cohérent avec les travaux d'[Ouhakki, El Kadib et Rais (2022)](https://hal.science/hal-03911488v1), qui ont comparé quatre matrices sur les douze régions du Maroc (Queen, un voisin, trois voisins et distance) et retenu celle à trois voisins, associée aux valeurs d'AIC les plus faibles, donc au meilleur ajustement.
 
 Pour la coupe transversale de 2022, deux régions sont considérées comme voisines lorsqu'elles partagent une frontière ou un point de contact (contiguïté de type Queen).
+
 <img src="/assets/img/spatial-donnees-r.png" alt="Aperçu des données et statistiques descriptives dans R" style="max-width: 100%; border-radius: 6px;">
 
 <small>Aperçu des données et statistiques descriptives sous R : 108 observations, 5 variables.</small>
@@ -224,7 +225,7 @@ $$\ln(PIB_{it}) = 0{,}69 \ln(POP_{it}) + 0{,}005\, CHOM_{it} + \mu_i + \delta_t 
 </details>
 
 
-### Limite
+### Remarque : les modèles de Durbin
 
 Les modèles de Durbin (SDM, SDEM), qui ajoutent les variables des voisines, ont un meilleur AIC (-321,4 et -325,2). Ils ne sont pas retenus : l'effet estimé de la population voisine (environ 4) est irréaliste et dépend surtout d'une seule région, Laâyoune-Sakia El Hamra. L'effet du voisinage n'est donc pas démontré, mais il n'est pas exclu. Avec 12 régions, ces résultats restent à interpréter avec prudence.
 
