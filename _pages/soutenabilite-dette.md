@@ -6,7 +6,7 @@ permalink: /projects/soutenabilite-dette/
 nav: false
 ---
 
-**Dans quelle mesure les méthodes de machine learning peuvent-elles être appliquées efficacement à l'analyse économique ?** Ce projet y répond à partir d'un cas concret : la soutenabilité de la dette.
+**Dans quelle mesure les méthodes de machine learning peuvent-elles être appliquées efficacement à l'analyse économique ?** Ce projet y répond à partir d'un cas concret : la soutenabilité de la dette extérieure.
 
 <small>Projet de groupe (quatre étudiants), décembre 2025. Ma partie : l'équilibrage des données et la régression logistique polytomique. [Code sur GitHub](https://github.com/AmineElghaouti/Projet_ML_Finance).</small>
 
@@ -14,25 +14,27 @@ nav: false
 
 Le but de ce projet est d'étudier si les algorithmes de machine learning peuvent être appliqués de façon utile à des problèmes économiques. L'objectif n'est pas de trouver un modèle de prédiction « parfait », mais d'évaluer leur pertinence, leur performance et leur utilité dans un cadre économique.
 
-La soutenabilité de la dette sert d'étude de cas, avec les évaluations du FMI comme référence. Cette application est un exemple qui illustre la question de méthode, et non une fin en soi.
+La soutenabilité de la dette extérieure sert d'étude de cas, avec les évaluations du FMI comme référence. Cette application est un exemple qui illustre la question de méthode, et non une fin en soi.
 
 Pour répondre à cette question, nous construisons une base de données qui réunit des indicateurs macroéconomiques largement utilisés dans la littérature et des classements de soutenabilité de la dette. Nous comparons ensuite une régression logistique à trois méthodes de machine learning : Random Forest, XGBoost et LightGBM.
 
+L'étude porte sur 40 pays, de 2008 à 2024. Les risques faible et modéré forment la classe « soutenable », les risques élevé et en détresse la classe « à risque ».
+
 ## Contexte
 
-La soutenabilité de la dette est une question centrale pour la stabilité macroéconomique et la politique budgétaire. Les approches traditionnelles, comme le cadre de viabilité de la dette du FMI ou le seuil de dette rapportée au PIB de Reinhart et Rogoff (2010) [1], reposent souvent sur des ratios fixes et des hypothèses linéaires. Elles peuvent mal saisir les interactions entre variables budgétaires, monétaires et extérieures, surtout en période de tension financière.
+La soutenabilité de la dette est une question centrale pour la stabilité macroéconomique et la politique budgétaire. Les approches traditionnelles s'appuient en grande partie sur des seuils d'endettement, comme dans le cadre du FMI et de la Banque mondiale [1], complétés par le jugement des experts. Elles peuvent mal saisir certaines interactions entre variables économiques, surtout en période de tension financière.
 
-Pour les pays à faible revenu, le FMI et la Banque mondiale classent le risque de surendettement en quatre catégories : faible, modéré, élevé et en détresse [2]. C'est ce classement que nous cherchons à retrouver.
+Pour les pays à faible revenu, le FMI et la Banque mondiale classent le risque de surendettement en quatre catégories : faible, modéré, élevé et en détresse [1]. C'est ce classement que nous cherchons à retrouver.
 
 ## Problématique
 
-> **Le machine learning fait-il mieux qu'une régression logistique pour reconnaître les pays dont la dette est à risque, et quelles variables comptent le plus ?**
+> **Dans quelle mesure le machine learning reconnaît-il mieux qu'une régression logistique les pays dont la dette extérieure est jugée à risque par le FMI, et quelles variables contribuent le plus à ce classement ?**
 
 ## Données
 
 Les données couvrent 40 pays de 2008 à 2024, soit 680 observations (40 pays × 17 années). Le classement du risque est disponible pour 672 d'entre elles.
 
-Les sept variables explicatives viennent de la Banque mondiale [3] :
+Les sept variables explicatives viennent de la Banque mondiale [2] :
 
 | Variable | Nom dans le code | Unité |
 |---|---|---|
@@ -73,7 +75,7 @@ La variable à prédire est le classement du risque. Les classes sont déséquil
 
 ### Étape 3. Équilibrer les classes
 
-*Pourquoi ?* Avec seulement 50 cas en détresse dans l'apprentissage, un modèle peut les ignorer. Nous utilisons SMOTEENN [4], qui crée des observations artificielles, puis retire celles qui sont mal entourées. Le test n'est pas modifié.
+*Pourquoi ?* Avec seulement 50 cas en détresse dans l'apprentissage, un modèle peut les ignorer. Nous utilisons SMOTEENN [3], qui crée des observations artificielles, puis retire celles qui sont mal entourées. Le test n'est pas modifié.
 
 - *Résultat :* l'apprentissage passe de 552 à 537 observations. La classe DISTRESS passe de 50 à 198, la classe MODERATE de 217 à 66.
 
@@ -161,7 +163,7 @@ Corruption_Governance    -0.548142
 
 ### Étape 6. LightGBM
 
-*Pourquoi ?* LightGBM [5] construit des arbres de décision les uns après les autres, chacun corrigeant les erreurs des précédents. Il peut saisir des relations non linéaires.
+*Pourquoi ?* LightGBM [4] construit des arbres de décision les uns après les autres, chacun corrigeant les erreurs des précédents. Il peut saisir des relations non linéaires.
 
 - *Résultat :* 44 cas à risque détectés sur 64, avec 16 fausses alertes. Le score F1 passe de 0,94 sur l'apprentissage à 0,71 sur le test.
 - *Décision :* le modèle apprend trop les données d'apprentissage (surapprentissage).
@@ -191,7 +193,7 @@ Corruption_Governance         145
 
 ### Étape 7. Random Forest et XGBoost
 
-*Pourquoi ?* Random Forest [6] fait voter un grand nombre d'arbres indépendants. XGBoost [7] construit les arbres l'un après l'autre, comme LightGBM. Leurs réglages sont choisis par recherche bayésienne.
+*Pourquoi ?* Random Forest [5] fait voter un grand nombre d'arbres indépendants. XGBoost [6] construit les arbres l'un après l'autre, comme LightGBM. Leurs réglages sont choisis par recherche bayésienne.
 
 - *Résultat :* Random Forest détecte 55 cas à risque sur 64, avec 16 fausses alertes. XGBoost en détecte 46, avec 15 fausses alertes.
 - *Décision :* Random Forest est retenu, avec le meilleur F1 sur le test (0,815).
@@ -260,7 +262,8 @@ La première ligne n'est pas un modèle. Elle donne le score d'une règle qui cl
 - **Des données récentes incomplètes.** Plus de la moitié des valeurs manquantes concernent 2024, une année du test. L'imputation utilise aussi toute la période.
 - **Un équilibrage plus fort que prévu.** L'objectif était d'amener la classe DISTRESS à 108 observations. Avec les réglages utilisés, elle en compte 198.
 - **Un taux de change peu comparable.** Son niveau dépend de la monnaie de chaque pays, et pas seulement de sa situation économique.
-- **Une part de circularité.** Le FMI utilise déjà des ratios de dette extérieure et la qualité des institutions pour établir son classement [8]. Le modèle retrouve donc en partie la règle du FMI.
+- **Une part de circularité.** Le FMI utilise déjà des ratios de dette extérieure et la qualité des institutions pour établir son classement [7]. Le modèle retrouve donc en partie la règle du FMI.
+- **Des variables absentes.** Les données ne contiennent ni solde budgétaire, ni dette publique totale, ni inflation, ni taux d'intérêt. Le taux de change est la seule variable monétaire.
 
 ### Perspectives
 
@@ -271,7 +274,7 @@ La première ligne n'est pas un modèle. Elle donne le score d'une règle qui cl
 
 ## Conclusion
 
-Ce travail cherchait à savoir dans quelle mesure les méthodes de machine learning peuvent être appliquées efficacement à l'analyse économique, à partir du cas de la soutenabilité de la dette.
+Ce travail cherchait à savoir dans quelle mesure les méthodes de machine learning peuvent être appliquées efficacement à l'analyse économique, à partir du cas de la soutenabilité de la dette extérieure.
 
 Sur 40 pays, Random Forest distingue mieux les pays à risque que la régression logistique (AUC de 0,817 contre 0,660). La dette extérieure et la gouvernance sont les variables qui comptent le plus. Mais les scores baissent nettement sur les années récentes, et les cas de détresse restent difficiles à reconnaître.
 
@@ -283,13 +286,12 @@ Python : `wbdata`, `pandas`, `scikit-learn`, `imbalanced-learn`, `scikit-optimiz
 
 ## Références
 
-1. Reinhart, C. M. et Rogoff, K. S. (2010). Growth in a Time of Debt. *American Economic Review*, 100(2), 573-578. [doi:10.1257/aer.100.2.573](https://doi.org/10.1257/aer.100.2.573).
-2. FMI. [The Debt Sustainability Framework for Low-Income Countries](https://www.imf.org/external/pubs/ft/dsa/lic.htm).
-3. Banque mondiale. World Development Indicators. Exemple : [External debt stocks (% of GNI)](https://data.worldbank.org/indicator/DT.DOD.DECT.GN.ZS).
-4. Batista, G., Prati, R. et Monard, M. (2004). A Study of the Behavior of Several Methods for Balancing Machine Learning Training Data. *ACM SIGKDD Explorations*, 6(1), 20-29. [doi:10.1145/1007730.1007735](https://doi.org/10.1145/1007730.1007735).
-5. Ke, G. et al. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. *Advances in Neural Information Processing Systems*, 30.
-6. Breiman, L. (2001). Random Forests. *Machine Learning*, 45, 5-32. [doi:10.1023/A:1010933404324](https://doi.org/10.1023/A:1010933404324).
-7. Chen, T. et Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *Proceedings of KDD 2016*, 785-794. [doi:10.1145/2939672.2939785](https://doi.org/10.1145/2939672.2939785).
-8. FMI et Banque mondiale (2026). [Review of Bank-Fund Debt Sustainability Framework for Low Income Countries](https://www.imf.org/-/media/files/about/partners/cso/2026-lic-dsf-review-presentation-for-public-consultation.pdf). Présentation pour consultation publique.
+1. FMI. [The Debt Sustainability Framework for Low-Income Countries](https://www.imf.org/external/pubs/ft/dsa/lic.htm).
+2. Banque mondiale. World Development Indicators. Exemple : [External debt stocks (% of GNI)](https://data.worldbank.org/indicator/DT.DOD.DECT.GN.ZS).
+3. Batista, G., Prati, R. et Monard, M. (2004). A Study of the Behavior of Several Methods for Balancing Machine Learning Training Data. *ACM SIGKDD Explorations*, 6(1), 20-29. [doi:10.1145/1007730.1007735](https://doi.org/10.1145/1007730.1007735).
+4. Ke, G. et al. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. *Advances in Neural Information Processing Systems*, 30.
+5. Breiman, L. (2001). Random Forests. *Machine Learning*, 45, 5-32. [doi:10.1023/A:1010933404324](https://doi.org/10.1023/A:1010933404324).
+6. Chen, T. et Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *Proceedings of KDD 2016*, 785-794. [doi:10.1145/2939672.2939785](https://doi.org/10.1145/2939672.2939785).
+7. FMI et Banque mondiale (2026). [Review of Bank-Fund Debt Sustainability Framework for Low Income Countries](https://www.imf.org/-/media/files/about/partners/cso/2026-lic-dsf-review-presentation-for-public-consultation.pdf). Présentation pour consultation publique.
 
 [← Tous les projets](/projects/)
