@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Évaluer la soutenabilité de la dette extérieure avec le machine learning"
+title: "Évaluation de la viabilité de la dette extérieure à l'aide de méthodes d'apprentissage automatique"
 description: "Régression logistique, Random Forest, XGBoost et LightGBM comparés sur 40 pays (2008-2024) · Projet académique de groupe · INSEA · Python"
 permalink: /projects/soutenabilite-dette/
 nav: false
