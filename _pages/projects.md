@@ -62,12 +62,12 @@ _styles: >
 </div>
 </details>
 <details class="projet">
-<summary>Soutenabilité de la dette extérieure et machine learning</summary>
+<summary>Évaluation de la viabilité de la dette extérieure à l'aide de méthodes d'apprentissage automatique</summary>
 <div class="contenu">
 <p class="lieu">Projet de groupe · INSEA · décembre 2025</p>
-<p><strong>Question.</strong> Dans quelle mesure le machine learning reconnaît-il mieux qu'une régression logistique les pays dont la dette extérieure est jugée à risque par le FMI ?</p>
-<p><strong>Données.</strong> Sept indicateurs de la Banque mondiale et classements du risque du FMI, pour 40 pays de 2008 à 2024 (672 observations).</p>
-<p><strong>Méthode.</strong> La régression logistique sert de référence. Nous la comparons à Random Forest, XGBoost et LightGBM. Les modèles apprennent sur 2008-2021 et sont testés sur 2022-2024.</p>
+<p><strong>Question.</strong> Dans quelle mesure les méthodes d'apprentissage automatique peuvent-elles être appliquées efficacement à l'analyse économique ? La viabilité de la dette extérieure est utilisée comme étude de cas, en s'appuyant sur les évaluations du FMI comme référence.</p>
+<p><strong>Données.</strong> Indicateurs macroéconomiques de la Banque mondiale et classifications de la viabilité de la dette du FMI, pour 40 pays de 2008 à 2024 (672 observations).</p>
+<p><strong>Méthode.</strong> L'analyse compare un modèle de régression logistique à trois méthodes d'apprentissage automatique couramment utilisées : Random Forest, XGBoost et LightGBM. L'objectif n'est pas d'identifier un modèle prédictif « parfait », mais d'évaluer leur pertinence, leur performance et leur utilité.</p>
 <p><strong>Résultat.</strong> Random Forest obtient le meilleur F1 (0,815) : il détecte 55 des 64 cas à risque, avec 16 fausses alertes. La dette extérieure est la variable la plus importante dans l'ensemble des modèles. Les scores baissent toutefois sur les années récentes.</p>
 <p><strong>Outil.</strong> Python.</p>
 <p><a href="/projects/soutenabilite-dette/">Voir le projet en détail →</a></p>
