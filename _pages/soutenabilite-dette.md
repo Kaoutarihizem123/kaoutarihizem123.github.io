@@ -14,7 +14,7 @@ nav: false
 
 L'endettement extérieur permet aux pays à faible revenu de financer leur développement, mais il les fragilise lorsque son remboursement devient difficile. Repérer tôt les pays à risque est donc un enjeu important pour les gouvernements comme pour les créanciers.
 
-Pour évaluer ce risque, le FMI et la Banque mondiale utilisent un cadre commun, qui compare la dette de chaque pays à des seuils adaptés à sa capacité d'endettement et tient compte du jugement des experts [1]. Des travaux connus ont aussi cherché des seuils de dette au-delà desquels la croissance ralentit [2], mais leurs résultats ont été contestés [3]. Ces débats invitent à examiner des méthodes capables de prendre en compte plusieurs variables à la fois et leurs interactions.
+Pour évaluer ce risque, le FMI et la Banque mondiale utilisent un cadre commun, qui compare la dette de chaque pays à des seuils adaptés à sa capacité d'endettement et tient compte du jugement des experts [1]. Des travaux connus ont aussi cherché des seuils de dette publique au-delà desquels la croissance ralentit [2], mais leurs résultats ont été contestés [3]. Ces débats invitent à examiner des méthodes capables de prendre en compte plusieurs variables à la fois et leurs interactions.
 
 Ce projet étudie l'apport du machine learning à cette question. Dans quelle mesure reconnaît-il mieux qu'une régression logistique les pays dont la dette extérieure est jugée à risque par le FMI, et quelles variables contribuent le plus à ce classement ?
 
@@ -354,7 +354,7 @@ Dans le modèle à quatre classes, 12 des 19 cas en détresse sont manqués : 6 
 
 Ce travail cherchait à savoir dans quelle mesure les méthodes de machine learning peuvent être appliquées efficacement à l'analyse économique, à partir du cas de la soutenabilité de la dette extérieure.
 
-Sur 40 pays, Random Forest distingue mieux les pays à risque que la régression logistique (AUC de 0,817 contre 0,660). La dette extérieure et la gouvernance sont les variables qui comptent le plus. Mais les scores baissent nettement sur les années récentes, et les cas de détresse restent difficiles à reconnaître.
+Sur 40 pays, Random Forest distingue mieux les pays à risque que la régression logistique (AUC de 0,817 contre 0,660).La dette extérieure est la variable la plus importante dans l'ensemble des modèles, tandis que la gouvernance compte surtout dans les modèles à base d'arbres. Mais les scores baissent nettement sur les années récentes, et les cas de détresse restent difficiles à reconnaître.
 
 Le machine learning est donc un outil utile pour l'analyse économique, à condition de le tester sur des années futures et de vérifier ce qu'il apprend.
 
