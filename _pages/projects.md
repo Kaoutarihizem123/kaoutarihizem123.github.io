@@ -61,15 +61,7 @@ _styles: >
 <p><a href="/projects/analyse-spatiale/">Voir le projet en détail →</a></p>
 </div>
 </details>
-<details class="projet">
-<summary>Soutenabilité de la dette et machine learning</summary>
-<div class="contenu">
-<p><strong>Question.</strong> Le machine learning est-il vraiment utile pour l'analyse économique ? La soutenabilité de la dette sert de cas d'étude.</p>
-<p><strong>Données.</strong> Indicateurs macroéconomiques et classements de soutenabilité de la dette du FMI.</p>
-<p><strong>Méthode.</strong> La régression logistique sert de référence. Je la compare à Random Forest, XGBoost et LightGBM, sur la qualité des prédictions et sur la facilité d'interprétation.</p>
-<p><strong>Outil.</strong> Python.</p>
-</div>
-</details>
+
 <details class="projet">
 <summary>Hausse du prix du pétrole et économie marocaine</summary>
 <div class="contenu">
