@@ -34,7 +34,9 @@ Pour les pays à faible revenu, le FMI et la Banque mondiale classent le risque 
 
 ## Données
 
-Les données couvrent 40 pays de 2008 à 2024, soit 680 observations (40 pays × 17 années). Le classement du risque est disponible pour 672 d'entre elles.
+Les données couvrent 40 pays de 2008 à 2024, soit 680 observations (40 pays × 17 années). Une observation correspond à un pays pour une année. Le classement du risque est disponible pour 672 d'entre elles, qui forment l'échantillon étudié.
+
+### Variables explicatives
 
 Les sept variables explicatives viennent de la Banque mondiale [4] :
 
@@ -48,38 +50,58 @@ Les sept variables explicatives viennent de la Banque mondiale [4] :
 | Transparence et lutte contre la corruption | `Corruption_Governance` | note de 1 (faible) à 6 (élevée) |
 | Aide publique au développement reçue | `Net_ODA_received` | % du RNB |
 
-La variable à prédire est le classement du risque. Les classes sont déséquilibrées :
+Malgré son nom dans le code, `External_Debt_GDP` est exprimée en % du revenu national brut (RNB), et non du PIB.
 
-| Classe | Observations | Part |
-|---|---|---|
-| Risque faible (LOW) | 140 | 20,8 % |
-| Risque modéré (MODERATE) | 261 | 38,8 % |
-| Risque élevé (HIGH) | 202 | 30,1 % |
-| En détresse (DISTRESS) | 69 | 10,3 % |
+### Variable à prédire
+
+La variable à prédire est le classement du risque de surendettement établi par le FMI et la Banque mondiale [1]. Il est associé aux indicateurs selon le pays et l'année. Les quatre classes sont déséquilibrées :
+
+| Classe | Observations | Part | Groupe |
+|---|---|---|---|
+| Risque faible (LOW) | 140 | 20,8 % | Soutenable |
+| Risque modéré (MODERATE) | 261 | 38,8 % | Soutenable |
+| Risque élevé (HIGH) | 202 | 30,1 % | À risque |
+| En détresse (DISTRESS) | 69 | 10,3 % | À risque |
+
+Une fois regroupées, les données comptent 401 observations soutenables (59,7 %) et 271 observations à risque (40,3 %).
 
 ## Démarche
 
-### Étape 1. Traiter les valeurs manquantes
+L'analyse suit quatre temps : préparation des données, séparation temporelle, rééquilibrage de l'apprentissage, puis estimation et comparaison des modèles. Le problème est d'abord traité avec les quatre niveaux de risque, puis ramené à une classification binaire.
 
-*Pourquoi ?* Il manque 280 valeurs, dont 154 pour la seule année 2024. Nous avons préparé deux options.
+### 1. Préparation des données
 
-- *Option 1 :* supprimer les lignes incomplètes. Il reste 545 observations sur 672.
-- *Option 2 :* interpoler dans le temps pour chaque pays, puis compléter par la médiane du pays et, en dernier recours, par la médiane de l'échantillon. Les 672 observations sont gardées.
-- *Décision :* l'option 2 est retenue pour estimer les modèles.
+**Valeurs manquantes.** L'échantillon compte 280 valeurs manquantes, soit 6 % des données, dont 154 pour la seule année 2024. Deux stratégies ont été envisagées :
 
-### Étape 2. Séparer le passé et le futur
+| Stratégie | Principe | Observations conservées |
+|---|---|---|
+| Suppression | Retrait des lignes incomplètes | 545 sur 672 |
+| **Imputation (retenue)** | Interpolation linéaire par pays, puis médiane du pays et, en dernier recours, médiane de l'échantillon | **672 sur 672** |
 
-*Pourquoi ?* Un modèle utile doit prédire des années qu'il n'a pas vues.
+L'imputation est retenue, car la suppression ferait perdre 19 % des observations et près de la moitié de l'échantillon de test (58 sur 120).
 
-- *Apprentissage :* 2008 à 2021, soit 552 observations.
-- *Test :* 2022 à 2024, soit 120 observations.
-- Les variables sont standardisées avec la moyenne et l'écart-type de l'apprentissage.
+**Séparation temporelle.** Les modèles sont évalués sur des années postérieures à celles de l'apprentissage, afin de se rapprocher d'une situation de prévision :
 
-### Étape 3. Équilibrer les classes
+| Échantillon | Période | Observations | Part à risque |
+|---|---|---|---|
+| Apprentissage | 2008-2021 | 552 | 37,5 % |
+| Test | 2022-2024 | 120 | 53,3 % |
 
-*Pourquoi ?* Avec seulement 50 cas en détresse dans l'apprentissage, un modèle peut les ignorer. Nous utilisons SMOTEENN [5], qui crée des observations artificielles, puis retire celles qui sont mal entourées. Le test n'est pas modifié.
+**Standardisation.** Les variables sont centrées et réduites avec la moyenne et l'écart-type de l'apprentissage.
 
-- *Résultat :* l'apprentissage passe de 552 à 537 observations. La classe DISTRESS passe de 50 à 198, la classe MODERATE de 217 à 66.
+### 2. Rééquilibrage des classes
+
+L'apprentissage ne contient que 50 cas en détresse sur 552. Nous appliquons SMOTEENN [5], qui combine la création d'observations synthétiques (SMOTE) et le retrait des observations mal entourées par leurs plus proches voisins (ENN). L'échantillon de test n'est pas modifié.
+
+| Classe | Avant | Après |
+|---|---|---|
+| Faible (LOW) | 128 | 145 |
+| Modéré (MODERATE) | 217 | 66 |
+| Élevé (HIGH) | 157 | 128 |
+| En détresse (DISTRESS) | 50 | 198 |
+| **Total** | **552** | **537** |
+
+La procédure modifie fortement la répartition : la classe modérée devient minoritaire. Après regroupement en deux classes, 60,7 % des observations d'apprentissage sont à risque.
 
 <details style="margin-bottom: 1rem;">
 <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary>
@@ -98,18 +120,27 @@ Classe MODERATE : 2.03
 </pre>
 </details>
 
-### Étape 4. Régression logistique polytomique (quatre classes)
+### 3. Critères d'évaluation
+
+La classe positive est la classe « à risque ». Avec *TP* les cas à risque détectés, *FP* les fausses alertes et *FN* les cas à risque manqués :
+
+$$\text{Précision} = \frac{TP}{TP + FP} \qquad \text{Rappel} = \frac{TP}{TP + FN} \qquad F_1 = \frac{2 \times \text{Précision} \times \text{Rappel}}{\text{Précision} + \text{Rappel}}$$
+
+L'AUC complète ces mesures : elle évalue la capacité du modèle à ordonner les observations selon leur risque, indépendamment du seuil. Les hyperparamètres des régressions logistiques, de Random Forest et de XGBoost sont choisis par recherche bayésienne, avec une validation croisée stratifiée à cinq blocs.
+
+### 4. Régression logistique polytomique
+
+Ce premier modèle conserve les quatre niveaux de risque. Pour un pays *i* et une année *t* :
 
 $$P(y_{it} = k) = \frac{\exp(\alpha_k + x_{it}^{\top}\beta_k)}{\sum_{j=1}^{4} \exp(\alpha_j + x_{it}^{\top}\beta_j)}$$
 
-*Pourquoi ?* C'est le point de départ : un modèle simple, qui garde les quatre niveaux de risque du FMI.
+**Performance.** L'exactitude est de 45 % et le rappel moyen de 0,48. Le modèle reconnaît 7 des 19 cas en détresse.
 
-- *Résultat :* 45 % de bonnes réponses sur le test, avec un rappel moyen de 0,48. Seuls 7 cas en détresse sur 19 sont reconnus.
-- *Décision :* les modèles suivants regroupent les classes en deux groupes : « à risque » (HIGH et DISTRESS) et « soutenable » (LOW et MODERATE).
+**Interprétation.** Ce modèle sépare mal les quatre niveaux de risque. La suite de l'analyse distingue donc deux classes : « à risque » (HIGH et DISTRESS) et « soutenable » (LOW et MODERATE).
 
 <img src="/assets/img/dette_polytomique_confusion.png" alt="Matrice de confusion de la régression logistique polytomique sur le test" style="max-width: 560px; width: 100%; border-radius: 6px; margin: 0.5rem 0;">
 
-<small>Matrice de confusion de la régression polytomique, test 2022-2024.</small>
+<small>Figure 1. Matrice de confusion de la régression polytomique, test 2022-2024.</small>
 
 <details style="margin-bottom: 1rem;">
 <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary>
@@ -130,18 +161,19 @@ MODERATE    0.6154     0.5455  0.5783    0.6531
 <img src="/assets/img/dette_polytomique_coefficients.png" alt="Coefficients de la régression polytomique par classe" style="max-width: 100%; border-radius: 6px; margin: 0.5rem 0;">
 </details>
 
-### Étape 5. Régression logistique binomiale (deux classes)
+### 5. Régression logistique binomiale
+
+Ce modèle sert de référence pour juger l'apport du machine learning :
 
 $$P(y_{it} = 1) = \frac{1}{1 + \exp\left(-(\alpha + x_{it}^{\top}\beta)\right)}$$
 
-*Pourquoi ?* C'est la référence pour juger les modèles de machine learning. Ne pas voir un pays à risque est considéré comme dix fois plus grave qu'une fausse alerte :
+Manquer un pays à risque est supposé dix fois plus coûteux qu'une fausse alerte. Le seuil de décision minimise le coût suivant :
 
 $$\text{Coût} = 10 \times FN + 1 \times FP$$
 
-où *FN* est le nombre de pays à risque non détectés et *FP* le nombre de fausses alertes.
+**Performance.** Au seuil de 0,25, le modèle détecte les 64 cas à risque, mais classe aussi à risque 52 des 56 cas soutenables. Son coût est de 52, contre 56 pour une règle qui classerait toutes les observations à risque.
 
-- *Résultat :* le coût est le plus bas au seuil de 0,25. Le modèle détecte alors les 64 cas à risque, mais il donne aussi 52 fausses alertes sur 56 cas soutenables.
-- *Décision :* ce modèle ne sépare presque pas les deux groupes à ce seuil. Il sert de point de comparaison.
+**Interprétation.** À ce seuil, le modèle distingue très peu les deux classes. Trois coefficients vont dans le sens attendu : le risque prédit augmente avec la dette extérieure, et diminue avec la croissance et la qualité de la gouvernance. Le modèle étant pénalisé, ces coefficients sont présentés sans test de significativité.
 
 <details style="margin-bottom: 1rem;">
 <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary>
@@ -163,12 +195,13 @@ Corruption_Governance    -0.548142
 <img src="/assets/img/dette_binomiale.png" alt="Résultats de la régression logistique binomiale" style="max-width: 100%; border-radius: 6px; margin: 0.5rem 0;">
 </details>
 
-### Étape 6. LightGBM
+### 6. LightGBM
 
-*Pourquoi ?* LightGBM [6] construit des arbres de décision les uns après les autres, chacun corrigeant les erreurs des précédents. Il peut saisir des relations non linéaires.
+LightGBM [6] construit des arbres de décision de manière séquentielle, chaque arbre corrigeant les erreurs des précédents. Il peut représenter des relations non linéaires et des interactions. Ses hyperparamètres sont fixés à l'avance, et ses probabilités sont calibrées par régression isotonique.
 
-- *Résultat :* 44 cas à risque détectés sur 64, avec 16 fausses alertes. Le score F1 passe de 0,94 sur l'apprentissage à 0,71 sur le test.
-- *Décision :* le modèle apprend trop les données d'apprentissage (surapprentissage).
+**Performance.** Le modèle détecte 44 des 64 cas à risque, avec 16 fausses alertes.
+
+**Interprétation.** Le F1 passe de 0,94 sur l'apprentissage à 0,71 sur le test. Cet écart suggère un surapprentissage, auquel peut s'ajouter le changement de période.
 
 <details style="margin-bottom: 1rem;">
 <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary>
@@ -193,16 +226,17 @@ Corruption_Governance         145
 <img src="/assets/img/dette_lightgbm_seuil.png" alt="Scores de LightGBM selon le seuil de décision" style="max-width: 620px; width: 100%; border-radius: 6px; margin: 0.5rem 0;">
 </details>
 
-### Étape 7. Random Forest et XGBoost
+### 7. Random Forest et XGBoost
 
-*Pourquoi ?* Random Forest [7] fait voter un grand nombre d'arbres indépendants. XGBoost [8] construit les arbres l'un après l'autre, comme LightGBM. Leurs réglages sont choisis par recherche bayésienne.
+Random Forest [7] agrège les prédictions d'arbres construits sur des échantillons aléatoires, ce qui réduit la variance. XGBoost [8] repose, comme LightGBM, sur une construction séquentielle des arbres, avec une pénalisation de leur complexité.
 
-- *Résultat :* Random Forest détecte 55 cas à risque sur 64, avec 16 fausses alertes. XGBoost en détecte 46, avec 15 fausses alertes.
-- *Décision :* Random Forest est retenu, avec le meilleur F1 sur le test (0,815).
+**Performance.** Random Forest détecte 55 des 64 cas à risque, avec 16 fausses alertes. XGBoost en détecte 46, avec 15 fausses alertes.
+
+**Interprétation.** Random Forest obtient le meilleur F1 (0,815) et la meilleure AUC calculée (0,817) sur le test. Il est donc retenu comme modèle principal.
 
 <img src="/assets/img/dette_random_forest_xgboost.png" alt="Comparaison de Random Forest et XGBoost sur le test" style="max-width: 100%; border-radius: 6px; margin: 0.5rem 0;">
 
-<small>Random Forest et XGBoost sur le test 2022-2024.</small>
+<small>Figure 2. Random Forest et XGBoost sur le test 2022-2024.</small>
 
 <details style="margin-bottom: 1rem;">
 <summary style="cursor: pointer; color: var(--global-theme-color);">Voir la sortie Python</summary>
@@ -222,57 +256,99 @@ Corruption_Governance    0.196979
 </pre>
 </details>
 
+## Validation et choix du modèle
+
+Les réglages sont choisis sur les données d'apprentissage (2008-2021), après rééquilibrage. Les années 2022 à 2024 sont réservées à la comparaison des modèles.
+
+| Modèle | Méthode de validation | Critère |
+|---|---|---|
+| Régression polytomique | Validation croisée stratifiée, 5 blocs | Rappel moyen des quatre classes |
+| Régression binomiale | Validation croisée stratifiée, 5 blocs | Score fondé sur le coût |
+| LightGBM | 25 % de l'apprentissage mis de côté | Perte logarithmique (arrêt anticipé) |
+| Random Forest et XGBoost | Validation croisée stratifiée, 5 blocs | F1 |
+
+Le modèle final est celui qui obtient le F1 le plus élevé sur le test. Ce critère tient compte à la fois des cas à risque manqués et des fausses alertes.
+
 ## Résultats
 
-**1. Random Forest donne les meilleurs résultats.** Tous les modèles à deux classes sont évalués sur les mêmes 120 observations (2022-2024) :
+### Performance des modèles
+
+Les modèles à deux classes sont évalués sur les mêmes 120 observations. La première ligne sert de repère : elle correspond à une règle qui classerait toutes les observations « à risque ».
 
 | Modèle | Exactitude | Précision | Rappel | F1 | AUC |
 |---|---|---|---|---|---|
-| *Toujours dire « à risque »* | 0,533 | 0,533 | 1,000 | 0,696 | 0,500 |
+| *Règle de référence* | 0,533 | 0,533 | 1,000 | 0,696 | 0,500 |
 | Régression logistique (seuil 0,25) | 0,567 | 0,552 | 1,000 | 0,711 | 0,660 |
 | LightGBM | 0,700 | 0,733 | 0,688 | 0,710 | non calculée |
 | XGBoost | 0,725 | 0,754 | 0,719 | 0,736 | 0,792 |
-| **Random Forest** | **0,792** | **0,775** | **0,859** | **0,815** | **0,817** |
+| **Random Forest** | **0,792** | **0,775** | 0,859 | **0,815** | **0,817** |
 
-La première ligne n'est pas un modèle. Elle donne le score d'une règle qui classerait tous les pays « à risque ».
+Random Forest obtient le meilleur F1 et la meilleure AUC calculée. Au seuil retenu, la régression logistique dépasse à peine la règle de référence.
 
-**2. La régression logistique fait à peine mieux que cette règle.** Son F1 est de 0,711, contre 0,696. Son AUC, qui ne dépend pas du seuil choisi, est de 0,660, contre 0,817 pour Random Forest.
+### Écart entre validation et test
 
-**3. La dette extérieure et la gouvernance comptent le plus.** La dette extérieure est la première variable de la régression binomiale et de Random Forest, et la deuxième de LightGBM. La note de transparence et de lutte contre la corruption est la première variable de LightGBM et la deuxième de Random Forest.
+| Modèle | F1 en validation croisée | F1 sur le test |
+|---|---|---|
+| Random Forest | 0,965 | 0,815 |
+| XGBoost | 0,968 | 0,736 |
 
-**4. Les cas de détresse restent difficiles à reconnaître.** Dans le modèle à quatre classes, 12 cas sur 19 sont manqués : 6 sont classés en risque faible et 6 en risque modéré.
+Le F1 baisse nettement sur les années récentes, surtout pour XGBoost. Les conclusions s'appuient donc sur les scores du test.
 
-**5. Les scores baissent sur les années récentes.** En validation croisée, Random Forest et XGBoost dépassent 0,96. Sur le test, ils tombent à 0,815 et 0,736.
+### Importance des variables
 
-## Ce que disent les résultats
+Le tableau donne le rang de chaque variable dans les trois modèles (1 = la plus importante) :
 
-**Le machine learning est utile ici, mais il ne règle pas tout.** Random Forest sépare mieux les pays que la régression logistique. Il manque pourtant 9 cas à risque sur 64. Il peut donc aider à repérer des pays à examiner, sans remplacer l'analyse d'un économiste.
+| Variable | Régression binomiale | LightGBM | Random Forest |
+|---|---|---|---|
+| **Dette extérieure** | **1** | **2** | **1** |
+| Transparence et lutte contre la corruption | 6 | 1 | 2 |
+| Taux de change | 2 | 5 | 3 |
+| Service de la dette | 7 | 3 | 4 |
+| Aide publique au développement | 4 | 4 | 5 |
+| Croissance du PIB | 3 | 6 | 6 |
+| Solde courant | 5 | 7 | 7 |
 
-**Le choix du modèle dépend de l'erreur que l'on accepte.** La régression logistique ne manque aucun pays à risque, mais elle alerte presque toujours. Random Forest en manque quelques-uns, avec beaucoup moins de fausses alertes.
+<small>Rangs selon la valeur absolue des coefficients (régression), le nombre d'utilisations dans les arbres (LightGBM) et la réduction d'impureté (Random Forest).</small>
 
-**Un bon score en validation ne suffit pas.** Un score de 0,96 peut donner trop confiance. Le test sur des années futures montre une performance plus basse et plus réaliste.
+La dette extérieure est la seule variable classée parmi les deux premières dans les trois modèles. La gouvernance est importante dans les modèles à base d'arbres, mais pas dans la régression.
 
-**Le niveau de la dette n'explique pas tout.** La qualité des institutions compte aussi dans les modèles. Ce sont des associations, et non des liens de cause à effet.
+### Cas de détresse
+
+Dans le modèle à quatre classes, 12 des 19 cas en détresse sont manqués : 6 sont classés en risque faible et 6 en risque modéré.
+
+## Discussion
+
+**Un apport réel, mais partiel.** Random Forest distingue mieux les pays à risque que la régression logistique. Il manque cependant 9 cas sur 64. Il peut donc aider à repérer les pays à examiner en priorité, sans remplacer l'analyse d'un économiste.
+
+**Un arbitrage entre deux erreurs.** La régression logistique ne manque aucun cas à risque, mais elle produit 52 fausses alertes, contre 16 pour Random Forest. Le choix dépend donc du coût attribué à chaque erreur.
+
+**La dette ne suffit pas à expliquer le classement.** Le poids de la gouvernance dans les modèles à base d'arbres peut indiquer des effets non linéaires ou des interactions. Ces résultats décrivent des associations, et non des liens de cause à effet.
 
 ## Limites et perspectives
 
 ### Limites
 
-- **Un petit test.** Il contient 120 observations, soit 40 pays sur trois ans. Random Forest donne 8 bonnes réponses de plus que XGBoost : l'écart est à lire avec prudence.
-- **Une validation croisée trop optimiste.** Elle est faite après l'équilibrage et sans tenir compte du temps. Des observations très proches peuvent se trouver des deux côtés.
-- **Des seuils choisis sur le test.** Le seuil de 0,25 de la régression logistique est choisi sur les données de test. Son score est donc un peu trop favorable.
-- **Des données récentes incomplètes.** Plus de la moitié des valeurs manquantes concernent 2024, une année du test. L'imputation utilise aussi toute la période.
-- **Un équilibrage plus fort que prévu.** L'objectif était d'amener la classe DISTRESS à 108 observations. Avec les réglages utilisés, elle en compte 198.
-- **Un taux de change peu comparable.** Son niveau dépend de la monnaie de chaque pays, et pas seulement de sa situation économique.
-- **Une part de circularité.** Le FMI utilise déjà des ratios de dette extérieure et la qualité des institutions pour établir son classement [9]. Le modèle retrouve donc en partie la règle du FMI.
-- **Des variables absentes.** Les données ne contiennent ni solde budgétaire, ni dette publique totale, ni inflation, ni taux d'intérêt. Le taux de change est la seule variable monétaire.
+**Données**
+- **Valeurs récentes estimées.** En 2024, 55 % des valeurs des variables explicatives sont imputées. De plus, l'imputation utilise toute la période, y compris les années du test.
+- **Variables absentes.** Les données ne contiennent ni solde budgétaire, ni dette publique totale, ni inflation, ni taux d'intérêt.
+- **Taux de change peu comparable.** Son niveau dépend de l'unité monétaire de chaque pays, et pas seulement de sa situation économique.
+
+**Évaluation**
+- **Test de petite taille.** Il compte 120 observations, soit 40 pays sur trois ans. Random Forest donne 8 bonnes réponses de plus que XGBoost : cet écart est à lire avec prudence.
+- **Validation croisée trop optimiste.** Elle mélange les années et intervient après le rééquilibrage. Des observations très proches peuvent donc se trouver des deux côtés.
+- **Choix faits sur le test.** Le modèle final et le seuil de la régression logistique sont choisis sur les données de test. Leurs scores peuvent être trop favorables.
+- **Critère de choix discutable.** Selon la fonction de coût, la régression logistique serait préférée à Random Forest (52 contre 106). Le seuil de Random Forest n'a toutefois pas été optimisé selon ce coût.
+- **Rééquilibrage plus fort que prévu.** La classe DISTRESS devait atteindre 108 observations. Elle en compte 198.
+
+**Interprétation**
+- **Part de circularité.** Le FMI utilise déjà des ratios de dette extérieure et la qualité des institutions pour établir son classement [9]. Le modèle peut donc retrouver en partie cette règle.
 
 ### Perspectives
 
-- **Une validation croisée temporelle**, prévue au début du projet.
-- **Une analyse SHAP**, pour expliquer les prédictions pays par pays.
-- **Des tests de robustesse** par groupe de revenu et par région.
-- **Une comparaison avec une règle simple** : reprendre le classement de l'année précédente.
+- **Validation temporelle :** apprendre sur le passé et valider sur les années suivantes, avec un rééquilibrage limité à chaque apprentissage.
+- **Analyse SHAP :** expliquer les prédictions pays par pays.
+- **Tests de robustesse :** comparer les résultats par groupe de revenu et par région.
+- **Référence plus exigeante :** comparer les modèles à une règle qui reprend le classement de l'année précédente.
 
 ## Conclusion
 
