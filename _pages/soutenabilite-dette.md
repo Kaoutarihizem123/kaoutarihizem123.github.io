@@ -354,7 +354,7 @@ Dans le modèle à quatre classes, 12 des 19 cas en détresse sont manqués : 6 
 
 Ce travail cherchait à savoir dans quelle mesure les méthodes de machine learning peuvent être appliquées efficacement à l'analyse économique, à partir du cas de la soutenabilité de la dette extérieure.
 
-Sur 40 pays, Random Forest distingue mieux les pays à risque que la régression logistique (AUC de 0,817 contre 0,660).La dette extérieure est la variable la plus importante dans l'ensemble des modèles, tandis que la gouvernance compte surtout dans les modèles à base d'arbres. Mais les scores baissent nettement sur les années récentes, et les cas de détresse restent difficiles à reconnaître.
+Sur 40 pays, Random Forest distingue mieux les pays à risque que la régression logistique (AUC de 0,817 contre 0,660). La dette extérieure est la variable la plus importante dans l'ensemble des modèles, tandis que la gouvernance compte surtout dans les modèles à base d'arbres. Mais les scores baissent nettement sur les années récentes, et les cas de détresse restent difficiles à reconnaître.
 
 Le machine learning est donc un outil utile pour l'analyse économique, à condition de le tester sur des années futures et de vérifier ce qu'il apprend.
 
